@@ -35,6 +35,22 @@
 | **[dsh-multi-model-orchestration](https://github.com/Alexander390370/dsh-multi-model-orchestration)** | Route tasks to Kimi / Qwen / GLM / DeepSeek by strength, with config self-check | 30 KB, pure local |
 | **[dsh-laya-mcp](https://github.com/Alexander390370/dsh-laya-mcp)** | Typed-decision model as an MCP server for DeepSeek Harness | **~55 ms/item, zero tokens** |
 
+#### 🧪 Decision Models & On-Device LLM
+
+| Repo | What it is | Key number |
+|---|---|---|
+| **[decision-model-code-audit](https://github.com/Alexander390370/decision-model-code-audit)** | Can decision models (Laya / Kev / Clef / Jev) audit code? 4-model benchmark on 40 samples / 17 paired cases | **AUC 0.921 vs 0.547 vs 0.445** |
+| **[magic-conch](https://github.com/Alexander390370/magic-conch)** | Turn MNN-Pocket-0.3B's confident nonsense into a product — Android + Windows, fully offline | **183 MB APK, 1.8 s/answer** |
+
+![Code Audit](https://img.shields.io/badge/Code_Audit-AUC_0.921-brightgreen?style=flat-square)
+![Conch](https://img.shields.io/badge/Magic_Conch-MNN--Pocket_0.3B-blue?style=flat-square)
+![Both](https://img.shields.io/badge/Model_Size-0.3B_%2F_125M_%2F_9B-orange?style=flat-square)
+
+> **decision-model-code-audit** — the interesting finding: reading Clef's GGUF metadata shows
+> it's plain Qwen3.5-9B (32 layers / 4096 dim). What audits code is the *backbone*, not the
+> "decision model" label. A 125M code encoder hits 0.664 accuracy in-distribution at **5.9 ms**,
+> but collapses to a constant out-of-distribution — so the bottleneck is data, not architecture.
+
 #### 🖥️ Local LLM on Consumer GPU
 
 | Repo | What it is | Key number |
